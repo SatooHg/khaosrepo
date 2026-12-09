@@ -45,7 +45,7 @@ class GoyabuProvider : MainAPI() {
 
             newAnimeSearchResponse(title, itemUrl, TvType.Anime) {
                 this.posterUrl = poster.ifBlank { null }
-                addDubStatus(dubExist = dubbed, subExist = !dubbed)
+                addDubStatus(isDub = dubbed)
             }
         }
     }
@@ -125,19 +125,9 @@ class GoyabuProvider : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
-        val episodeId = data.trim()
-        if (episodeId.isBlank()) return false
-
-        val videoJson = JSONObject(
-            app.get(apiBase + "/api/episode-video?episode_id=" + encode(episodeId)).text
-        )
-        if (!videoJson.optBoolean("success", false)) return false
-
-        val videoUrl = videoJson.optString("video_url").takeIf {
-            it.isNotBlank() && it != "null"
-        } ?: return false
-
-        return loadExtractor(videoUrl, mainUrl, subtitleCallback, callback)
+        // A reprodução fica desativada até existir confirmação de autorização
+        // para distribuir e reproduzir os vídeos desta fonte.
+        return false
     }
 
     private fun searchItems(raw: String): List<Pair<JSONObject, String>> {
