@@ -1,11 +1,11 @@
 [
     {
-        "fileHash": "sha256-1a9c598ee6671c073d09149c907e91e006d4116e502a63f438c99c8f32c4a813",
+        "fileHash": "sha256-f4b8344a78d5bc7720a4d39cacc5f239be834f4870eae8db4155482981a3a583",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/SatooHg/khaosrepo",
-        "fileSize": 12421,
+        "fileSize": 12418,
         "status": 3,
-        "language": "pt",
+        "language": "pt-BR",
         "authors": [
             "Khaos"
         ],
@@ -14,7 +14,7 @@
         ],
         "version": 1,
         "internalName": "Goyabu",
-        "description": "Extens\u00e3o Goyabu em portugu\u00eas",
+        "description": "Extens\u00e3o Goyabu em portugu\u00eas brasileiro",
         "url": "https://raw.githubusercontent.com/SatooHg/khaosrepo/builds/Goyabu.cs3",
         "name": "Goyabu"
     }
