@@ -1,58 +1,68 @@
 name: Build
 
-# https://docs.github.com/en/actions/learn-github-actions/workflow-syntax-for-github-actions#concurrency
-concurrency: 
-  group: "build"
+concurrency:
+  group: cloudstream-build
   cancel-in-progress: true
 
 on:
   push:
     branches:
-      # choose your default branch
       - master
       - main
     paths-ignore:
-      - '*.md'
+      - "*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@master
+      - name: Checkout source
+        uses: actions/checkout@v4
         with:
-          path: "src"
+          path: src
 
-      - name: Checkout builds
-        uses: actions/checkout@master
+      - name: Checkout builds branch
+        uses: actions/checkout@v4
         with:
-          ref: "builds"
-          path: "builds"
-      
-      - name: Clean old builds
-        run: rm $GITHUB_WORKSPACE/builds/*.cs3
+          ref: builds
+          path: builds
+          fetch-depth: 0
 
-      - name: Setup JDK 17
-        uses: actions/setup-java@v1
-        with:
-          java-version: 17
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v2
-
-      - name: Build Plugins
+      - name: Clean previous artifacts
         run: |
-          cd $GITHUB_WORKSPACE/src
+          find "$GITHUB_WORKSPACE/builds" -maxdepth 1 -type f \\( -name "*.cs3" -o -name "plugins.json" \\) -delete
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build CloudStream plugins
+        run: |
+          cd "$GITHUB_WORKSPACE/src"
           chmod +x gradlew
-          ./gradlew make makePluginsJson
-          cp **/build/*.cs3 $GITHUB_WORKSPACE/builds
-          cp build/plugins.json $GITHUB_WORKSPACE/builds
+          ./gradlew make makePluginsJson --stacktrace
+          mkdir -p "$GITHUB_WORKSPACE/builds"
+          find . -type f -name "*.cs3" -exec cp {} "$GITHUB_WORKSPACE/builds/" \\;
+          test -f build/plugins.json
+          cp build/plugins.json "$GITHUB_WORKSPACE/builds/plugins.json"
 
-      - name: Push builds
+      - name: Publish artifacts
         run: |
-          cd $GITHUB_WORKSPACE/builds
-          git config --local user.email "actions@github.com"
-          git config --local user.name "GitHub Actions"
-          git add .
-          git commit --amend -m "Build $GITHUB_SHA" || exit 0   # do not error if nothing to commit
-          git push --force
+          git -C "$GITHUB_WORKSPACE/builds" config user.email "actions@github.com"
+          git -C "$GITHUB_WORKSPACE/builds" config user.name "GitHub Actions"
+          git -C "$GITHUB_WORKSPACE/builds" add -A
+          if git -C "$GITHUB_WORKSPACE/builds" diff --cached --quiet; then
+            echo "No build changes to publish."
+          else
+            git -C "$GITHUB_WORKSPACE/builds" commit -m "Build $GITHUB_SHA"
+            git -C "$GITHUB_WORKSPACE/builds" push origin HEAD:builds
+          fi

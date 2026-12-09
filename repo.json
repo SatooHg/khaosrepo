@@ -1,0 +1,8 @@
+{
+  "name": "Khaos Repo",
+  "description": "Extensões do Khaos Repo para o CloudStream",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/SatooHg/khaosrepo/builds/plugins.json"
+  ]
+}
