@@ -44,7 +44,7 @@ class GoyabuProvider : MainAPI() {
                 .toString()
 
             newAnimeSearchResponse(title, itemUrl, TvType.Anime) {
-                this.posterUrl = poster.ifBlank { null }
+                this.posterUrl = poster.takeIf { it.isNotBlank() }
                 addDubStatus(isDub = dubbed)
             }
         }
@@ -89,7 +89,7 @@ class GoyabuProvider : MainAPI() {
                 name = episodeName
                 season = 1
                 episode = episodeNumber
-                posterUrl = episodePoster.ifBlank { null }
+                posterUrl = episodePoster.takeIf { it.isNotBlank() }
             }
 
             val isDubbed = if (audio.isNotBlank()) {
