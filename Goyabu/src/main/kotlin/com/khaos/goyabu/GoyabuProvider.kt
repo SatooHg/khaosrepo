@@ -11,7 +11,8 @@ import java.nio.charset.StandardCharsets
 class GoyabuProvider : MainAPI() {
     override var mainUrl = "https://goyabu.io"
     override var name = "Goyabu"
-    override var lang = "pt"
+    // Distinguishes Brazilian Portuguese from generic Portuguese in CloudStream.
+    override var lang = "pt-BR"
     override val hasMainPage = false
     override val supportedTypes = setOf(TvType.Anime)
 
