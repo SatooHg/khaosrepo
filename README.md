@@ -10,8 +10,10 @@ Adicione este endereço em **Configurações → Extensões → Adicionar reposi
 
 ## Extensões
 
-- **Goyabu** — extensão em português que consulta a API pública documentada em
+- **Goyabu** — extensão em português que consulta a API documentada em
   [API-GOYABU.io](https://github.com/ckeitonfesr/API-GOYABU.io).
+  A versão atual permite pesquisar títulos e consultar metadados e episódios.
+  A reprodução não está ativada.
 
 ## Publicação
 
