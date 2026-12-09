@@ -13,8 +13,10 @@ buildscript {
 
     dependencies {
         classpath("com.android.tools.build:gradle:8.7.3")
-        // Cloudstream gradle plugin which makes everything work and builds plugins
-        classpath("com.github.recloudstream:gradle:-SNAPSHOT")
+        // Pin to a known JitPack build. The upstream -SNAPSHOT artifact currently
+        // fails to resolve reliably, which prevents the repository catalogue updating.
+        classpath("com.github.recloudstream:gradle:81b1d424d2")
+        // CloudStream's current pre-release library is compiled with Kotlin 2.4 metadata.
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0")
     }
 }
